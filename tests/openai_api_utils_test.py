@@ -124,3 +124,5 @@ def test_gpt_6_2_sol_and_6_3_astra_request_kwargs():
         assert api_utils.sampling_kwargs(model, 0.75) == {}
         assert api_utils.reasoning_effort_kwargs(model) == {"reasoning_effort": "low"}
         assert not api_utils.supports_chat_completions_functions(model)
+        assert not api_utils.supports_n(model)
+    assert api_utils.supports_n("gpt-5.4")

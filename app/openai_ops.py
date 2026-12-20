@@ -23,6 +23,7 @@ from app.openai_api_utils import (
     reasoning_effort_kwargs,
     sampling_kwargs,
     supports_chat_completions_functions,
+    supports_n,
     token_budget_kwarg,
 )
 from app.openai_constants import (
@@ -183,7 +184,6 @@ def _create_chat_completion(
         raise ValueError("timeout_seconds must be None for streaming calls")
 
     is_reasoning = _is_reasoning(model)
-    is_search = _is_search_model(model)
     # GPT-5 family and reasoning models use max_completion_tokens; older chat models use max_tokens
     token_kwarg = _token_budget_kwarg(model, MAX_TOKENS)
 
@@ -193,7 +193,7 @@ def _create_chat_completion(
         user=user,
         stream=stream,
     )
-    if not is_search:
+    if supports_n(model):
         base_kwargs["n"] = 1
 
     base_kwargs.update(

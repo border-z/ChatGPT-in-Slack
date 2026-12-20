@@ -32,6 +32,13 @@ def is_search_model(model: Optional[str]) -> bool:
     return model.lower().startswith("gpt-5-search")
 
 
+def supports_n(model: Optional[str]) -> bool:
+    """Returns whether the model accepts the "n" parameter (they return one choice)."""
+    if is_search_model(model):
+        return False
+    return model is None or model.lower() not in ("gpt-6.2-sol", "gpt-6.3-astra")
+
+
 def normalize_base_url(value: Optional[str]) -> Optional[str]:
     """Normalizes falsy/empty base URLs to None for SDK compatibility."""
     if value is None:
