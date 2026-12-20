@@ -21,10 +21,10 @@
 - Individually: `black ./app ./tests *.py`, `pytest -q`, `flake8 ./*.py ./app/*.py ./tests/*.py`, `pytype ./*.py ./app/*.py ./tests/*.py`.
 - Pytest examples: `pytest tests/openai_ops_test.py::test_format_assistant_reply`
 - Docker (optional): `docker build -t chatgpt-in-slack .`
-- Serverless (optional): `serverless deploy` (Python 3.9 runtime).
+- Serverless (optional): `serverless deploy` (Python 3.11 runtime).
 
 ## Coding Style & Naming Conventions
-- Python 3.9+, 4-space indentation, UTF-8.
+- Python 3.11+, 4-space indentation, UTF-8.
 - Formatting: Black; Lint: flake8 (`max-line-length=125`, ignores in `.flake8`).
 - Names: modules/files `snake_case.py`; functions/vars `snake_case`; classes `PascalCase`.
 - Keep functions small; pure helpers in `app/` and Slack/OpenAI wiring separate.

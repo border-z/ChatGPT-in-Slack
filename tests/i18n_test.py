@@ -90,7 +90,7 @@ def test_translate_uses_configured_translation_model_and_caches(
     assert captured["kwargs"]["model"] == expected_model
     assert captured["kwargs"]["n"] == 1
     assert captured["kwargs"]["user"] == "system"
-    assert captured["kwargs"]["max_completion_tokens"] == 1024
+    assert captured["kwargs"]["max_completion_tokens"] == i18n.TRANSLATION_TOKEN_BUDGET
     assert "max_tokens" not in captured["kwargs"]
     assert captured["kwargs"]["reasoning_effort"] == "none"
     assert "temperature" not in captured["kwargs"]

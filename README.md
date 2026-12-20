@@ -88,12 +88,15 @@ export SLACK_BOT_TOKEN=xoxb-...
 # Visit https://platform.openai.com/account/api-keys for this token
 export OPENAI_API_KEY=sk-...
 
-# Optional: Choose a supported model (default: gpt-5.6-luna)
-export OPENAI_MODEL=gpt-5.6-luna
+# Optional: Choose a supported model (default: gpt-6.2-sol)
+export OPENAI_MODEL=gpt-6.2-sol
 # Optional: Model temperature between 0 and 2 when supported (default: 1.0)
 export OPENAI_TEMPERATURE=1
-# Optional: You can adjust the timeout seconds for OpenAI calls (default: 30)
-export OPENAI_TIMEOUT_SECONDS=60
+# Optional: You can adjust the timeout seconds for OpenAI calls (default: 120)
+export OPENAI_TIMEOUT_SECONDS=120
+# Optional: Output token budget per reply, including reasoning tokens (default: 16384)
+# Lower this when you use an older model with a smaller output limit.
+export OPENAI_MAX_TOKENS=16384
 # Optional: You can include priming instructions for ChatGPT to fine tune the bot purpose
 export OPENAI_SYSTEM_TEXT="You proofread text. When you receive a message, you will check
 for mistakes and make suggestion to improve the language of the given text"
