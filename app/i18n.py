@@ -39,7 +39,7 @@ def from_locale_to_lang(locale: Optional[str]) -> Optional[str]:
 _translation_result_cache = {}
 TRANSLATION_MODEL = GPT_5_6_LUNA_MODEL
 TRANSLATION_TEMPERATURE = 1
-TRANSLATION_TOKEN_BUDGET = 1024
+TRANSLATION_TOKEN_BUDGET = 4096
 
 
 def translate(*, openai_api_key: Optional[str], context: BoltContext, text: str, target_language: Optional[str] = None) -> str:

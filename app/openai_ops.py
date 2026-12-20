@@ -53,7 +53,7 @@ def _validate_function_calling(
         and not supports_chat_completions_functions(model)
     ):
         raise ValueError(
-            "GPT-6.1 Sol cannot be used while tools are enabled. "
+            f"{model} cannot be used while tools are enabled. "
             "Please choose another model."
         )
 

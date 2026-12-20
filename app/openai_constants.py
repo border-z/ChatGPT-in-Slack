@@ -1,4 +1,7 @@
-MAX_TOKENS = 1024
+from app.env import OPENAI_MAX_TOKENS
+
+# Output token budget per reply, including hidden reasoning tokens
+MAX_TOKENS = OPENAI_MAX_TOKENS
 GPT_3_5_TURBO_MODEL = "gpt-3.5-turbo"
 GPT_3_5_TURBO_0301_MODEL = "gpt-3.5-turbo-0301"
 GPT_3_5_TURBO_0613_MODEL = "gpt-3.5-turbo-0613"
@@ -53,6 +56,8 @@ GPT_6_ASTRA_MODEL = "gpt-6-astra"
 GPT_6_SOL_MODEL = "gpt-6-sol"
 GPT_6_LUNA_MODEL = "gpt-6-luna"
 GPT_6_1_SOL_MODEL = "gpt-6.1-sol"
+GPT_6_2_SOL_MODEL = "gpt-6.2-sol"
+GPT_6_3_ASTRA_MODEL = "gpt-6.3-astra"
 O3_MODEL = "o3"
 O4_MINI_MODEL = "o4-mini"
 GPT_5_2025_08_07_MODEL = "gpt-5-2025-08-07"
@@ -127,6 +132,9 @@ MODEL_TOKENS = {
     GPT_6_LUNA_MODEL: (3, 1),
     # GPT-6.1 family
     GPT_6_1_SOL_MODEL: (3, 1),
+    # GPT-6.2 / GPT-6.3 family
+    GPT_6_2_SOL_MODEL: (3, 1),
+    GPT_6_3_ASTRA_MODEL: (3, 1),
     # Reasoning models (dated)
     O3_2025_04_16_MODEL: (3, 1),
     O4_MINI_2025_04_16_MODEL: (3, 1),
@@ -212,6 +220,9 @@ MODEL_CONTEXT_LENGTHS = {
     GPT_6_LUNA_MODEL: 272000,
     # GPT-6.1 Sol shares the standard-price boundary with GPT-6.
     GPT_6_1_SOL_MODEL: 272000,
+    # GPT-6.2 Sol and GPT-6.3 Astra share the same standard-price boundary.
+    GPT_6_2_SOL_MODEL: 272000,
+    GPT_6_3_ASTRA_MODEL: 272000,
     # Reasoning models (dated)
     O3_2025_04_16_MODEL: 128000,
     O4_MINI_2025_04_16_MODEL: 128000,

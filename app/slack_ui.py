@@ -18,6 +18,8 @@ from app.openai_constants import (
     GPT_6_SOL_MODEL,
     GPT_6_LUNA_MODEL,
     GPT_6_1_SOL_MODEL,
+    GPT_6_2_SOL_MODEL,
+    GPT_6_3_ASTRA_MODEL,
     GPT_5_6_SOL_MODEL,
     GPT_5_6_TERRA_MODEL,
     GPT_5_6_LUNA_MODEL,
@@ -474,6 +476,14 @@ def build_configure_modal(context: BoltContext) -> dict:
             "value": GPT_6_1_SOL_MODEL,
         },
         {
+            "text": {"type": "plain_text", "text": "GPT-6.2 Sol"},
+            "value": GPT_6_2_SOL_MODEL,
+        },
+        {
+            "text": {"type": "plain_text", "text": "GPT-6.3 Astra"},
+            "value": GPT_6_3_ASTRA_MODEL,
+        },
+        {
             "text": {"type": "plain_text", "text": "GPT-6 Luna"},
             "value": GPT_6_LUNA_MODEL,
         },
@@ -624,7 +634,7 @@ def build_configure_modal(context: BoltContext) -> dict:
     }
     if saved_model_unavailable:
         text = (
-            "GPT-6.1 Sol cannot be used while tools are enabled. "
+            f"{saved_model} cannot be used while tools are enabled. "
             "Please choose another model before submitting."
         )
         if already_set_api_key is not None:

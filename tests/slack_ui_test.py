@@ -40,11 +40,13 @@ def test_build_configure_modal_includes_new_models():
     options = modal["blocks"][1]["element"]["options"]
     values = [option["value"] for option in options]
 
-    assert values[:15] == [
+    assert values[:17] == [
         GPT_5_6_SOL_MODEL,
         GPT_6_ASTRA_MODEL,
         GPT_6_SOL_MODEL,
         GPT_6_1_SOL_MODEL,
+        "gpt-6.2-sol",
+        "gpt-6.3-astra",
         GPT_6_LUNA_MODEL,
         GPT_5_6_TERRA_MODEL,
         GPT_5_6_LUNA_MODEL,
@@ -90,7 +92,7 @@ def test_configure_modal_preserves_warning_when_translation_is_empty(
     monkeypatch.setattr(
         "app.slack_ui.translate",
         lambda *, text, **kwargs: (
-            translated_warning if text.startswith("GPT-6.1 Sol") else text
+            translated_warning if text.startswith("gpt-6.1-sol") else text
         ),
     )
     modal = build_configure_modal(
@@ -99,7 +101,7 @@ def test_configure_modal_preserves_warning_when_translation_is_empty(
         )
     )
     assert modal["blocks"][2]["elements"][0]["text"] == (
-        "GPT-6.1 Sol cannot be used while tools are enabled. "
+        "gpt-6.1-sol cannot be used while tools are enabled. "
         "Please choose another model before submitting."
     )
 

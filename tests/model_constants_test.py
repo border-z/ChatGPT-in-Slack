@@ -166,3 +166,16 @@ def test_gpt_6_1_sol_model_support():
         )
         > 0
     )
+
+
+def test_gpt_6_2_sol_and_6_3_astra_model_support():
+    from app.openai_ops import calculate_num_tokens, context_length
+
+    for model in ("gpt-6.2-sol", "gpt-6.3-astra"):
+        assert context_length(model) == 272000
+        assert (
+            calculate_num_tokens(
+                messages=[{"role": "user", "content": "hello"}], model=model
+            )
+            > 0
+        )

@@ -113,3 +113,14 @@ def test_sampling_and_token_budget_for_chat_latest():
 
     assert token_kwargs == {"max_completion_tokens": 1024}
     assert sampling == {}
+
+
+def test_gpt_6_2_sol_and_6_3_astra_request_kwargs():
+    for model in ("gpt-6.2-sol", "gpt-6.3-astra"):
+        assert api_utils.is_reasoning_model(model)
+        assert api_utils.token_budget_kwarg(model, 1024) == {
+            "max_completion_tokens": 1024
+        }
+        assert api_utils.sampling_kwargs(model, 0.75) == {}
+        assert api_utils.reasoning_effort_kwargs(model) == {"reasoning_effort": "low"}
+        assert not api_utils.supports_chat_completions_functions(model)
